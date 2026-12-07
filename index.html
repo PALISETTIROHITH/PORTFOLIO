@@ -1,375 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Palisetti Rohith | VLSI & Embedded Systems Engineer</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><path d='M30 30h40v40H30z' fill='none' stroke='%2306b6d4' stroke-width='6'/><path d='M45 45h10v10H45z' fill='%2310b981'/><path d='M20 40h10M20 60h10M70 40h10M70 60h10M40 20v10M60 20v10M40 70v10M60 70v10' stroke='%2306b6d4' stroke-width='4' stroke-linecap='round'/></svg>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohith Palisetti | VLSI and Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Rohith Palisetti: M.Tech VLSI Design student working on RTL design, SRAM and analog/mixed-signal circuit optimization.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#14202b; --muted:#546270; --line:#cfd7de;
+  --metal:#2a4fd6; --poly:#d6452f; --diff:#2f8f5b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161c; --surface:#18212a; --ink:#e8edf2; --muted:#9aa8b5; --line:#2b3743; --metal:#7b97ff; --poly:#ff7a63; --diff:#58c98d;}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--metal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--metal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{font:800 1.1rem var(--display)}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--metal)}
+@media(max-width:700px){nav ul{gap:14px}nav li:nth-child(n+4){display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font:800 clamp(2.8rem,7vw,5.2rem)/.98 var(--display);letter-spacing:-.03em}
+.hero .role{margin-top:20px;font:500 1.35rem/1.35 var(--display);color:var(--muted);max-width:30ch}
+.hero p.lead{margin-top:18px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--metal);border-color:var(--metal);color:#fff}
+.photo{position:relative}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--line)}
+.photo::before,.photo::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none}
+.photo::before{border:2px solid var(--poly);transform:translate(12px,12px);z-index:-1}
+.photo::after{border:2px solid var(--metal);transform:translate(-12px,-12px);z-index:-1}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:40px}.photo{max-width:300px;margin:12px}}
+
+/* inverter layout: the one memorable moment */
+.layout{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:28px 0}
+.layout .wrap{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center}
+.layout svg{width:100%;height:auto;display:block}
+.layout .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s ease forwards}
+.layout .fillin{opacity:0;animation:fadein .8s ease 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.layout h2{font:700 1.4rem var(--display)}
+.layout p{color:var(--muted);margin-top:8px;max-width:56ch}
+.legend{display:flex;gap:18px;margin-top:14px;font-size:.9rem;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px;background:var(--c)}
+@media(max-width:700px){.layout .wrap{grid-template-columns:1fr}.layout svg{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.layout .draw{animation:none;stroke-dashoffset:0}.layout .fillin{animation:none;opacity:1}}
+
+section{padding:72px 0 8px}
+h2.title{font:800 clamp(1.9rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:28px}
+
+/* projects */
+.proj{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--metal);padding:30px;margin-bottom:24px;border-radius:4px}
+.proj.b{border-left-color:var(--poly)}
+.proj h3{font:700 1.5rem var(--display)}
+.proj .tool{color:var(--muted);font-size:.95rem;margin-top:2px}
+.proj ul{margin:16px 0 0 18px;padding:0;max-width:72ch}
+.proj li{margin-bottom:6px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.metrics div{border:1px solid var(--line);padding:12px 14px;border-radius:4px}
+.metrics strong{display:block;font:800 1.55rem var(--display);color:var(--ink)}
+.metrics small{color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.skills div{padding:20px 24px;border-bottom:1px solid var(--line)}
+.skills h3{font:700 1.05rem var(--display);margin-bottom:6px}
+.skills p{color:var(--muted);font-size:.97rem}
+
+/* timeline */
+.tl{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--metal);border:2px solid var(--bg)}
+.tl time{font-size:.9rem;color:var(--muted)}
+.tl h3{font:700 1.15rem var(--display)}
+.tl ul{margin:8px 0 0 18px;padding:0;max-width:72ch}
+.tl .sub{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:0}}
+
+.certs{display:flex;flex-wrap:wrap;gap:10px}
+.certs span{background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.97rem}
+
+footer{margin-top:80px;background:var(--ink);color:var(--bg);padding:56px 0 40px}
+footer h2{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
+footer p{margin-top:12px;opacity:.8;max-width:48ch}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+footer a{color:var(--bg)}
+footer small{display:block;margin-top:40px;opacity:.55}
+
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.more .proj{margin:0;padding:24px}
+.more h3{font-size:1.25rem}
+.more p.d{margin-top:12px;max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:.85rem;border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--muted)}
+.proj a.more-link{display:inline-block;margin-top:14px;font-weight:500}
+h3.sub2{font:700 1.2rem var(--display);margin:36px 0 16px}
+</style>
 </head>
-
 <body>
-    <div class="background-animation"></div>
-    <div class="floating-elements" id="floatingElements"></div>
-    <nav id="mainNav">
-        <div class="container nav-container">
-            <a href="#" class="logo">&lt;Rohith<span>.VLSI</span> /&gt;</a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#education">Education & Focus</a>
-                <a href="#journey">Timeline</a>
-                <a href="#skills">Toolchain & Skills</a>
-                <a href="#projects">Silicon Projects</a>
-            </div>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<nav><div class="wrap"><b>Rohith P.</b>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
-        <div class="mobile-nav" id="mobileNav">
-            <a href="#home" onclick="closeMobileMenu()">
-                <i class="fas fa-microchip"></i> Home
-            </a>
-            <a href="#education" onclick="closeMobileMenu()">
-                <i class="fas fa-graduation-cap"></i> Education & Focus
-            </a>
-            <a href="#journey" onclick="closeMobileMenu()">
-                <i class="fas fa-timeline"></i> Timeline
-            </a>
-            <a href="#skills" onclick="closeMobileMenu()">
-                <i class="fas fa-layer-group"></i> Toolchain & Skills
-            </a>
-            <a href="#projects" onclick="closeMobileMenu()">
-                <i class="fas fa-project-diagram"></i> Silicon Projects
-            </a>
-        </div>
+<main>
+<header class="wrap hero">
+  <div>
+    <h1>Rohith Palisetti</h1>
+    <p class="role">VLSI and embedded systems engineer: analog IC, RTL and RF device simulation</p>
+    <p class="lead">I'm pursuing an M.Tech in VLSI Design at VIT-AP University. I design at transistor level in Cadence Virtuoso, write synthesizable Verilog, simulate RF devices in TCAD, and care about circuits that stay stable across voltage corners.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="Rohith_Palisetti_Resume.pdf" download>Download resume</a>
+    </div>
+  </div>
+  <div class="photo"><img src="assets/photo.jpg" alt="Portrait of Rohith Palisetti in a black blazer and white shirt" width="600" height="750"></div>
+</header>
 
-        <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
-    </nav>
+<div class="layout" aria-label="Animated CMOS inverter layout">
+  <div class="wrap">
+    <svg viewBox="0 0 260 200" role="img" aria-label="Simplified CMOS inverter layout drawing">
+      <rect class="fillin" x="10" y="10" width="240" height="85" fill="none" stroke="var(--diff)" stroke-dasharray="4 3"/>
+      <rect class="draw" style="--len:200" x="40" y="25" width="70" height="55" fill="none" stroke="var(--diff)" stroke-width="2"/>
+      <rect class="draw" style="--len:200" x="40" y="115" width="70" height="55" fill="none" stroke="var(--diff)" stroke-width="2"/>
+      <rect class="fillin" x="40" y="25" width="70" height="55" fill="var(--diff)" opacity=".25"/>
+      <rect class="fillin" x="40" y="115" width="70" height="55" fill="var(--diff)" opacity=".25"/>
+      <path class="draw" style="--len:260" d="M138 8 V192" stroke="var(--poly)" stroke-width="12" fill="none"/>
+      <path class="draw" style="--len:120" d="M45 12 H105 M45 188 H105" stroke="var(--metal)" stroke-width="8" fill="none"/>
+      <path class="draw" style="--len:300" d="M65 52 V148 M180 100 H215" stroke="var(--metal)" stroke-width="8" fill="none"/>
+      <path class="draw" style="--len:100" d="M138 100 H180" stroke="var(--poly)" stroke-width="12" fill="none"/>
+    </svg>
+    <div>
+      <h2>Drawn at the layout level</h2>
+      <p>A CMOS inverter: the smallest circuit I design with, and the one my SRAM and comparator work is built from.</p>
+      <div class="legend"><span style="--c:var(--diff)">Diffusion</span><span style="--c:var(--poly)">Poly gate</span><span style="--c:var(--metal)">Metal</span></div>
+    </div>
+  </div>
+</div>
 
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text fade-in">
-                    <div class="spec-badge"><i class="fas fa-bolt"></i> Analog / Mixed-Signal IC &amp; Verification</div>
-                    <h1>Hi, I'm <span>Palisetti Rohith</span></h1>
-                    <p>VLSI Design &amp; Embedded Systems Engineer pursuing M.Tech at VIT-AP University. Specializing in TCAD RF semiconductor modeling, Cadence Virtuoso custom IC flows, and SystemVerilog/UVM design verification.</p>
-                    <div class="hero-actions">
-                        <a href="#projects" class="cta-button">Explore Silicon Projects</a>
-                        <a href="#journey" class="cta-secondary">View Milestones</a>
-                    </div>
-                </div>
-                <div class="hero-visual fade-in">
-                    <div class="floating-card">
-                        <div class="card-content">
-                            <div class="profile-avatar">
-                                <i class="fas fa-microchip avatar-icon"></i>
-                            </div>
-                            <h3>Palisetti Rohith</h3>
-                            <p>VLSI &amp; Semiconductor IC Design</p>
-                            <div class="location-chip">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Andhra Pradesh, India</span>
-                            </div>
-                            <div class="stat-highlight">
-                                <p style="font-size: 0.85rem; margin-bottom: 4px; color: var(--gray);"><strong>Target Specialization:</strong></p>
-                                <p style="font-size: 1.1rem; font-weight: 700; color: var(--accent);">RTL-to-GDSII &amp; RF TCAD</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section id="projects"><div class="wrap">
+  <h2 class="title">Projects</h2>
 
-        <div class="scroll-down">
-            <a href="#education">
-                <i class="fas fa-chevron-down"></i>
-                <span>Scroll Down</span>
-            </a>
-        </div>
-    </section>
+  <article class="proj">
+    <h3>PMOS comparator optimization</h3>
+    <p class="tool">Cadence Virtuoso, 45nm CMOS, Arithmetic Optimization Algorithm</p>
+    <ul>
+      <li>Built an automated transistor sizing method for a PMOS-input two-stage comparator using the Arithmetic Optimization Algorithm (AOA).</li>
+      <li>Wrote a custom cost function that minimizes total MOS area while meeting slew rate, gain, ICMR and bandwidth constraints.</li>
+      <li>Validated the optimized design with circuit-level simulation.</li>
+    </ul>
+    <div class="metrics">
+      <div><strong>176 µm²</strong><small>total MOS area, below reference designs</small></div>
+      <div><strong>89.32 dB</strong><small>differential gain</small></div>
+      <div><strong>91.12 dB</strong><small>PSRR</small></div>
+      <div><strong>83°</strong><small>phase margin</small></div>
+      <div><strong>210 V/µs</strong><small>slew rate</small></div>
+    </div>
+  </article>
 
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Academic Profile &amp; Focus</h2>
-                <p>Advanced postgraduate training in microelectronics, device physics, and integrated circuits.</p>
-            </div>
-            <div class="cards-grid">
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3 class="card-title">M.Tech in VLSI Design</h3>
-                    <p>Pursuing Master of Technology in VLSI Design at VIT-AP University. Rigorous coursework spanning Analog IC Design, SystemVerilog verification, CMOS Digital Flow, and Semiconductor Device Physics.</p>
-                    <div class="card-status">
-                        <div class="status-dot dot-green"></div>
-                        <span>Status: <strong>Postgraduate Candidate (VIT-AP)</strong></span>
-                    </div>
-                </div>
+  <article class="proj b">
+    <h3>6T SRAM cell design</h3>
+    <p class="tool">Cadence Virtuoso</p>
+    <ul>
+      <li>Designed and simulated a 6T CMOS SRAM cell at transistor level.</li>
+      <li>Ran DC and transient analysis across voltage corners from 0.8 V to 1.2 V.</li>
+      <li>Evaluated static noise margin (SNM) and tuned transistor sizing.</li>
+      <li>Completed DRC and LVS with a clean layout.</li>
+    </ul>
+    <div class="metrics">
+      <div><strong>+12%</strong><small>stability improvement from sizing</small></div>
+      <div><strong>0.8–1.2 V</strong><small>corners simulated</small></div>
+      <div><strong>Clean</strong><small>DRC and LVS</small></div>
+    </div>
+  </article>
 
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-satellite-dish"></i>
-                    </div>
-                    <h3 class="card-title">RF Device Physics &amp; TCAD</h3>
-                    <p>Conducting finite-element device simulation in Lab 302 on GaN-on-SiC RF HEMTs using Synopsys Sentaurus TCAD (sde &amp; sdevice) with uniform 0.2 refinement meshing for high-power radar and RF applications.</p>
-                    <div class="card-status">
-                        <div class="status-dot dot-blue"></div>
-                        <span>Lab: <strong>Semiconductor TCAD Modeling (Lab 302)</strong></span>
-                    </div>
-                </div>
+  <h3 class="sub2">More projects</h3>
+  <div class="more">
+    <article class="proj"><h3>GaN-on-SiC RF HEMT simulation</h3>
+      <p class="d">Designed and simulated a Gallium Nitride HEMT on a 4H-SiC substrate in Synopsys Sentaurus TCAD (sde and sdevice), using piezoelectric polarization models and uniform 0.2 refinement meshing for high-frequency RF performance.</p>
+      <div class="tags"><span>Sentaurus TCAD</span><span>GaN-on-SiC</span><span>RF modeling</span></div></article>
+    <article class="proj b"><h3>RPU: zero-operand dual-stack processor</h3>
+      <p class="d">Architected a custom processor with separate Data and Return stacks, a single-cycle datapath and an exposed T/N register head, implemented in Cadence 90nm technology with compact zero-operand instructions.</p>
+      <div class="tags"><span>Cadence 90nm</span><span>Microarchitecture</span><span>SystemVerilog</span></div></article>
+    <article class="proj"><h3>SPI-to-SRAM RTL-to-GDSII flow</h3>
+      <p class="d">Ran an end-to-end digital synthesis and physical design flow for an SPI peripheral interfacing an embedded SRAM array, targeting the SkyWater Sky130 node in LanEx.</p>
+      <div class="tags"><span>Sky130</span><span>LanEx</span><span>RTL-to-GDSII</span></div></article>
+    <article class="proj b"><h3>Nulling-resistor compensated CMOS op-amp</h3>
+      <p class="d">Designed a two-stage op-amp in gpdk180 and 0.13 µm processes in Cadence Virtuoso, using Miller compensation with a nulling resistor to remove the right-half-plane zero and keep phase margin above 60°.</p>
+      <div class="tags"><span>Cadence ADE</span><span>Miller compensation</span><span>gpdk180</span></div></article>
+    <article class="proj"><h3>LinkedIn featured project</h3>
+      <p class="d">Read the full write-up of this project on LinkedIn.</p>
+      <a class="more-link" href="https://lnkd.in/p/daWArcY6" target="_blank" rel="noopener">Open on LinkedIn</a></article>
+  </div>
+</div></section>
 
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-check-double"></i>
-                    </div>
-                    <h3 class="card-title">Design Verification &amp; Tapeout</h3>
-                    <p>VSD Certified engineer focused on SystemVerilog assertions, coverage metrics, RTL synthesis, Cadence Virtuoso layout verification (DRC/LVS), and Sky130/gpdk180 design flows.</p>
-                    <div class="card-status">
-                        <div class="status-dot dot-purple"></div>
-                        <span>Certification: <strong>VSD Certified / RTL-to-GDSII</strong></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="skills"><div class="wrap">
+  <h2 class="title">Technical skills</h2>
+  <div class="skills">
+    <div><h3>RTL design</h3><p>Verilog HDL, FSM design, sequential and combinational logic, pipelining</p></div>
+    <div><h3>ASIC design flow</h3><p>RTL, logic synthesis, gate-level simulation, STA</p></div>
+    <div><h3>Memory and CMOS</h3><p>6T SRAM cell design, read/write stability, transistor sizing</p></div>
+    <div><h3>Verification</h3><p>Testbench development, functional simulation, directed testcases</p></div>
+    <div><h3>Physical verification</h3><p>DRC, LVS</p></div>
+    <div><h3>EDA and TCAD tools</h3><p>Cadence Virtuoso, ADE and Spectre, Synopsys Sentaurus TCAD, Xilinx Vivado, LanEx, LTspice</p></div>
+    <div><h3>Verification methods</h3><p>SystemVerilog, UVM, assertions (SVA), functional coverage</p></div>
+    <div><h3>Scripting and embedded</h3><p>Embedded C, MATLAB, Bash, Perl, AWK, Linux (RHEL), LaTeX</p></div>
+    <div><h3>Protocols</h3><p>AXI, AHB, APB, SPI, UART, I2C</p></div>
+  </div>
+</div></section>
 
-    <section id="journey" class="journey">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Engineering Milestones</h2>
-                <p>Evolution across telecommunications, embedded firmware, custom microarchitectures, and tapeout flows.</p>
-            </div>
+<section id="experience"><div class="wrap two">
+  <div>
+    <h2 class="title">Internships</h2>
+    <ol class="tl">
+      <li><time>Feb 2022 – May 2022</time><h3>L&amp;T Technology Services</h3>
+        <ul>
+          <li>Implemented peripheral drivers for UART, SPI and I2C with sensor and telecom interfaces.</li>
+          <li>Assisted validation and functional verification of telecom modules for 4G/5G systems.</li>
+          <li>Did unit-level testing and debugging in Linux environments.</li>
+        </ul></li>
+      <li><h3>Krutanic Solutions</h3>
+        <ul>
+          <li>Interfaced an ATmega328 microcontroller with sensors and communication modules.</li>
+          <li>Handled power rail decoupling, pull-up resistor calculations and hardware debugging during board bring-up.</li>
+          <li>Ran hardware-software integration tests.</li>
+        </ul></li>
+    </ol>
+  </div>
+  <div id="education">
+    <h2 class="title">Education</h2>
+    <ol class="tl">
+      <li><time>Sept 2025 – May 2027</time><h3>M.Tech, VLSI Design</h3><p class="sub">VIT AP University · CGPA 8.04/10</p></li>
+      <li><time>June 2018 – May 2022</time><h3>B.Tech, Electronics and Communication</h3><p class="sub">SRM Institute of Science and Technology · CGPA 7.49/10</p></li>
+      <li><time>2016 – 2018</time><h3>Intermediate (MPC)</h3><p class="sub">Ascent Junior College · CGPA 7.30/10</p></li>
+      <li><time>2016</time><h3>SSC</h3><p class="sub">Minerva Public School · CGPA 9.2/10</p></li>
+    </ol>
+  </div>
+</div></section>
 
-            <div class="journey-timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">2026 Q4</div>
-                    <div class="timeline-content">
-                        <h3>Processor Architecture &amp; RF TCAD</h3>
-                        <p>Architected the <strong>RPU (Rohith Processing Unit)</strong>—a custom zero-operand dual-stack processor in Cadence 90nm technology. Concurrently simulated GaN-on-SiC RF HEMT structures on Red Hat Linux with Synopsys Sentaurus Device.</p>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">2026 Q3</div>
-                    <div class="timeline-content">
-                        <h3>EDA Optimization &amp; SEMICON India</h3>
-                        <p>Developed an automated analog sizing framework using Arithmetic Optimization Algorithm (AOA) for CMOS two-stage comparators in Cadence Virtuoso ADE. Represented VLSI innovations at SEMICON India 2026 (Yashobhoomi, New Delhi).</p>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">2026 Q2</div>
-                    <div class="timeline-content">
-                        <h3>Transistor-Level SRAM &amp; Op-Amp Layouts</h3>
-                        <p>Designed a 6T CMOS SRAM cell improving Static Noise Margin (SNM) stability by 12% with full DRC/LVS physical signoff. Implemented nulling resistor frequency compensation for two-stage op-amps across gpdk180 and 0.13µm PDKs.</p>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">2026 Q1</div>
-                    <div class="timeline-content">
-                        <h3>L&amp;T Technology Services Internship</h3>
-                        <p>Completed industry internship at L&T Technology Services working on 4G/5G physical and protocol layer wireless solutions alongside embedded firmware engineering.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="certs"><div class="wrap">
+  <h2 class="title">Certifications</h2>
+  <div class="certs"><span>NPTEL: Digital VLSI Design</span><span>HDLBits: Verilog HDL</span><span>Embedded Systems Design Certification</span></div>
+  <p style="margin-top:28px;color:var(--muted)">Away from the desk: digital circuit problem solving, RTL coding practice, reading about the semiconductor industry, and chess.</p>
+</div></section>
+</main>
 
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Toolchain &amp; Technical Competencies</h2>
-                <p>Industry-standard EDA suites, hardware description languages, and automation scripting.</p>
-            </div>
-
-            <div class="skills-container">
-                <div class="skill-category fade-in">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                        <div>
-                            <h3>EDA &amp; TCAD Suites</h3>
-                            <p>Silicon Design &amp; Device Physics</p>
-                        </div>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">Cadence Virtuoso</div>
-                        <div class="skill-item">Synopsys Sentaurus TCAD</div>
-                        <div class="skill-item">Cadence ADE &amp; Spectre</div>
-                        <div class="skill-item">Cadence Xcelium</div>
-                        <div class="skill-item">LanEx Flow</div>
-                        <div class="skill-item">Sentaurus SDE &amp; SDEVICE</div>
-                    </div>
-                    <p style="margin-top: 20px; color: var(--gray); font-size: 0.95rem;">Extensive practical experience performing schematic entry, transient/AC simulation, physical DRC/LVS layout signoff, and 2D meshed finite-element device simulations on Red Hat Enterprise Linux.</p>
-                </div>
-
-                <div class="skill-category fade-in">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <i class="fas fa-code-branch"></i>
-                        </div>
-                        <div>
-                            <h3>HDL &amp; Verification</h3>
-                            <p>Digital Architecture &amp; Signoff</p>
-                        </div>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">SystemVerilog</div>
-                        <div class="skill-item">Verilog HDL</div>
-                        <div class="skill-item">UVM Architecture</div>
-                        <div class="skill-item">Assertions (SVA)</div>
-                        <div class="skill-item">Functional Coverage</div>
-                        <div class="skill-item">RTL Synthesis</div>
-                    </div>
-                    <div class="tech-highlight">
-                        <p style="font-size: 0.88rem; color: white;"><strong>Verification Focus:</strong> Constrained random testbenches, scoreboards, coverage closure, and transaction-level modeling for complex digital blocks.</p>
-                    </div>
-                </div>
-
-                <div class="skill-category fade-in">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <i class="fas fa-terminal"></i>
-                        </div>
-                        <div>
-                            <h3>Embedded &amp; Automation</h3>
-                            <p>Scripting &amp; Bare-Metal</p>
-                        </div>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">Embedded C</div>
-                        <div class="skill-item">MATLAB</div>
-                        <div class="skill-item">Bash Shell</div>
-                        <div class="skill-item">Perl &amp; AWK</div>
-                        <div class="skill-item">Linux (RHEL)</div>
-                        <div class="skill-item">LaTeX</div>
-                    </div>
-                    <div class="tech-highlight" style="border-left-color: var(--secondary); background: rgba(139, 92, 246, 0.1);">
-                        <p style="font-size: 0.88rem; color: white;"><strong>EDA Automation:</strong> Automated netlist parsing, batch testbench runs, regression analysis, and simulation data extraction with Bash, AWK, and Perl.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Featured Silicon &amp; VLSI Projects</h2>
-                <p>Transistor-level circuits, processor microarchitecture, and TCAD device physical modeling.</p>
-            </div>
-
-            <div class="cards-grid">
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-wave-square"></i>
-                    </div>
-                    <h3 class="card-title">GaN-on-SiC RF HEMT Simulation</h3>
-                    <p>Designed and simulated a Gallium Nitride High Electron Mobility Transistor on 4H-SiC substrate using Synopsys Sentaurus TCAD (sde &amp; sdevice). Implemented piezoelectric polarization models and uniform 0.2 refinement meshing for high-frequency RF performance.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Sentaurus TCAD</span>
-                        <span class="skill-item">GaN-on-SiC</span>
-                        <span class="skill-item">RF Modeling</span>
-                    </div>
-                </div>
-
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-                    <h3 class="card-title">RPU: Zero-Operand Dual-Stack Processor</h3>
-                    <p>Architected a custom processor featuring separate Data and Return stacks, single-cycle datapath, and an exposed T/N register head. Implemented in Cadence 90nm technology with compact zero-operand instructions.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Cadence 90nm</span>
-                        <span class="skill-item">Processor Microarch</span>
-                        <span class="skill-item">SystemVerilog</span>
-                    </div>
-                </div>
-
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-sliders-h"></i>
-                    </div>
-                    <h3 class="card-title">Automated Analog IC Sizing via AOA</h3>
-                    <p>Engineered automated transistor sizing using Arithmetic Optimization Algorithm (AOA) for CMOS two-stage comparators in Cadence Virtuoso ADE, optimizing DC gain, power dissipation, and slew rate balance.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Cadence Virtuoso ADE</span>
-                        <span class="skill-item">AOA Optimization</span>
-                        <span class="skill-item">Analog IC</span>
-                    </div>
-                </div>
-
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-memory"></i>
-                    </div>
-                    <h3 class="card-title">6T CMOS SRAM Cell Design &amp; DRC/LVS</h3>
-                    <p>Designed and verified a 6T SRAM cell at the transistor level in Cadence Virtuoso. Improved Static Noise Margin (SNM) stability by 12% and achieved DRC/LVS layout signoff with parasitic extraction.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Virtuoso Layout</span>
-                        <span class="skill-item">SNM Analysis</span>
-                        <span class="skill-item">gpdk180</span>
-                    </div>
-                </div>
-
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h3 class="card-title">SPI-to-SRAM RTL-to-GDSII Digital Flow</h3>
-                    <p>Implemented end-to-end digital synthesis and physical design flow for an SPI peripheral interfacing an embedded SRAM array in LanEx software targeting the SkyWater Sky130 technology node.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Sky130</span>
-                        <span class="skill-item">LanEx</span>
-                        <span class="skill-item">RTL-to-GDSII</span>
-                    </div>
-                </div>
-
-                <div class="glass-card fade-in">
-                    <div class="card-icon">
-                        <i class="fas fa-signal"></i>
-                    </div>
-                    <h3 class="card-title">Nulling Resistor Compensated CMOS Op-Amp</h3>
-                    <p>Designed a two-stage operational amplifier in gpdk180 and 0.13µm processes in Cadence Virtuoso. Applied Miller compensation with a nulling resistor to eliminate the right-half-plane zero and ensure >60° phase margin.</p>
-                    <div class="skill-items" style="margin-top: 15px;">
-                        <span class="skill-item">Analog Flow</span>
-                        <span class="skill-item">Miller Compensation</span>
-                        <span class="skill-item">Cadence ADE</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div>
-                    <h2 class="footer-title">Palisetti Rohith</h2>
-                    <p style="color: var(--gray);">M.Tech VLSI Design Candidate | VIT-AP University</p>
-                </div>
-                <div class="social-links">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:palisetti.rohith@example.com" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; <script>document.write(new Date().getFullYear())</script> <b>Palisetti Rohith</b>. Engineered for high performance.</p>
-            </div>
-        </div>
-    </footer>
-
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-        <i class="fas fa-chevron-up"></i>
-    </button>
-
-    <script src="script.js"></script>
+<footer id="contact"><div class="wrap">
+  <h2>Let's talk about chips.</h2>
+  <p>I'm open to VLSI design, RTL and verification roles. Email is the fastest way to reach me.</p>
+  <div class="links">
+    <a href="mailto:rohitsai.palisetti@gmail.com">rohitsai.palisetti@gmail.com</a>
+    <a href="tel:+919182132093">+91 91821 32093</a>
+    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID" target="_blank" rel="noopener">LinkedIn</a>
+    <span>Visakhapatnam, India</span>
+  </div>
+  <small>© <span id="y"></span> Rohith Palisetti</small>
+</div></footer>
+<script>document.getElementById("y").textContent=new Date().getFullYear()</script>
 </body>
 </html>
