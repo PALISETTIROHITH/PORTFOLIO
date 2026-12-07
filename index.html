@@ -131,11 +131,24 @@ dialog.rep .bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-si
 dialog.rep iframe{width:100%;height:calc(92vh - 150px);min-height:420px;margin-top:14px;border:1px solid var(--line);border-radius:4px;background:#fff}
 .certs a{background:var(--surface);border:1px solid var(--metal);padding:8px 16px;border-radius:999px;font-size:.97rem;color:var(--ink);text-decoration:none}
 .certs a:hover{background:var(--metal);color:#fff}
+
+/* lab reports */
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.lab{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--metal);border-radius:4px;padding:24px;display:flex;flex-direction:column}
+.lab:nth-child(3n+2){border-top-color:var(--poly)}
+.lab:nth-child(3n){border-top-color:var(--diff)}
+.lab .code{font-size:.85rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.lab h3{font:700 1.3rem/1.2 var(--display);margin-top:6px}
+.lab p.d{margin-top:12px;color:var(--muted);font-size:.97rem;flex:1}
+.lab .tags{margin-top:14px}
+.lab .acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:500}
+.lab .acts .btn{padding:8px 16px;font-size:.95rem}
+.labs-note{margin-bottom:24px;color:var(--muted);max-width:68ch}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Rohith P.</b>
-<ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#labs">Lab reports</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
 <main>
 <header class="wrap hero">
@@ -216,6 +229,33 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
     <article class="proj"><h3>LinkedIn featured project</h3>
       <p class="d">Read the full write-up of this project on LinkedIn.</p>
       <a class="more-link" href="https://lnkd.in/p/daWArcY6" target="_blank" rel="noopener">Open on LinkedIn</a></article>
+  </div>
+</div></section>
+
+<section id="labs"><div class="wrap">
+  <h2 class="title">Lab reports</h2>
+  <p class="labs-note">Reports from my M.Tech VLSI Design coursework at VIT-AP University, one per subject. Each opens as a PDF.</p>
+  <div class="labs">
+    <article class="lab"><span class="code">ECE5002 · Analog VLSI Design</span><h3>Analog VLSI Design lab report</h3>
+      <p class="d">8 experiments covering MOSFET I-V characteristics and the main single-stage amplifier topologies: common-source (resistive and current-source load), common-gate, common-drain, cascode, current-mirror amplifier and a MOS differential amplifier with CMRR analysis.</p>
+      <div class="tags"><span>Cadence Virtuoso</span><span>Amplifiers</span><span>CMRR</span></div>
+      <div class="acts"><a class="btn primary" href="reports/Analog_VLSI_Design_Lab_Report.pdf" target="_blank" rel="noopener">View report</a><a href="reports/Analog_VLSI_Design_Lab_Report.pdf" download>Download PDF</a></div></article>
+    <article class="lab"><span class="code">ECE5003 · CMOS Digital IC Design</span><h3>CMOS Digital IC Design lab report</h3>
+      <p class="d">7 experiments taking a CMOS inverter, NAND, NOR, XOR, full adder, D flip-flop and 6T SRAM from schematic and simulation through layout, DRC/LVS and post-layout parasitic extraction.</p>
+      <div class="tags"><span>Virtuoso</span><span>Spectre</span><span>Layout, DRC and LVS</span><span>Quantus QRC</span></div>
+      <div class="acts"><a class="btn primary" href="reports/CMOS_Digital_IC_Design_Lab_Report.pdf" target="_blank" rel="noopener">View report</a><a href="reports/CMOS_Digital_IC_Design_Lab_Report.pdf" download>Download PDF</a></div></article>
+    <article class="lab"><span class="code">ECE6009 · VLSI Physical Design and Verification</span><h3>VLSI Physical Design lab report</h3>
+      <p class="d">5 experiments running the full RTL-to-layout flow for a 4-bit up/down counter, shift register, full adder, 4x1 multiplexer and 3:8 decoder: simulation, synthesis, placement and routing, then verification.</p>
+      <div class="tags"><span>Verilog</span><span>Genus</span><span>Innovus</span><span>ncsim</span></div>
+      <div class="acts"><a class="btn primary" href="reports/VLSI_Physical_Design_Lab_Report.pdf" target="_blank" rel="noopener">View report</a><a href="reports/VLSI_Physical_Design_Lab_Report.pdf" download>Download PDF</a></div></article>
+    <article class="lab"><span class="code">Static timing analysis and synthesis</span><h3>STA and Synthesis lab report</h3>
+      <p class="d">7 designs synthesized against a 90 nm slow-corner library, from a 4-bit ripple carry adder and up/down counter to 32-bit ALUs and an 8-stage pipelined multiplier, closing with a slack, area and power comparison.</p>
+      <div class="tags"><span>Cadence Genus</span><span>Xcelium</span><span>90 nm</span><span>Timing, area, power</span></div>
+      <div class="acts"><a class="btn primary" href="reports/STA_and_Synthesis_Lab_Report.pdf" target="_blank" rel="noopener">View report</a><a href="reports/STA_and_Synthesis_Lab_Report.pdf" download>Download PDF</a></div></article>
+    <article class="lab"><span class="code">ECE6008 · Scripting Languages Lab</span><h3>Scripting Languages lab report</h3>
+      <p class="d">58 experiments across four languages: 24 in Shell, 19 in Perl, 8 in Tcl and 7 in Python, covering file handling, text processing, user management and automation scripts.</p>
+      <div class="tags"><span>Shell</span><span>Perl</span><span>Tcl</span><span>Python</span></div>
+      <div class="acts"><a class="btn primary" href="reports/Scripting_Languages_Lab_Report.pdf" target="_blank" rel="noopener">View report</a><a href="reports/Scripting_Languages_Lab_Report.pdf" download>Download PDF</a></div></article>
   </div>
 </div></section>
 
