@@ -125,6 +125,10 @@ dialog.res img{width:100%;height:auto;display:block;border:1px solid var(--line)
 dialog.res figcaption{margin-top:8px;color:var(--muted);font-size:.95rem}
 dialog.res .x{position:absolute;top:14px;right:14px;font:500 1rem var(--body);cursor:pointer;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:6px 14px}
 dialog.res .x:hover{border-color:var(--ink)}
+
+dialog.rep{height:92vh}
+dialog.rep .bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:.95rem}
+dialog.rep iframe{width:100%;height:calc(92vh - 150px);min-height:420px;margin-top:14px;border:1px solid var(--line);border-radius:4px;background:#fff}
 </style>
 </head>
 <body>
@@ -176,6 +180,7 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
       <div><strong>83°</strong><small>phase margin</small></div>
       <div><strong>210 V/µs</strong><small>slew rate</small></div>
     </div>
+    <button class="res-btn" type="button" id="open-rep">View report</button>
   </article>
 
   <article class="proj b">
@@ -292,6 +297,23 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
 (function(){var d=document.getElementById("res"),o=document.getElementById("open-res"),c=document.getElementById("close-res");
 if(!d||!o)return;
 o.addEventListener("click",function(){d.showModal()});
+c.addEventListener("click",function(){d.close()});
+d.addEventListener("click",function(e){if(e.target===d)d.close()});})();
+</script>
+
+<dialog class="res rep" id="rep" aria-labelledby="rep-title">
+  <button class="x" type="button" id="close-rep" aria-label="Close report">Close</button>
+  <h3 id="rep-title">PMOS comparator optimization: capstone report</h3>
+  <div class="bar">
+    <a href="PMOS_Comparator_Report.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+    <a href="PMOS_Comparator_Report.docx" download>Download Word file</a>
+  </div>
+  <iframe id="rep-frame" title="PMOS comparator capstone report (PDF)" data-src="PMOS_Comparator_Report.pdf"></iframe>
+</dialog>
+<script>
+(function(){var d=document.getElementById("rep"),o=document.getElementById("open-rep"),c=document.getElementById("close-rep"),f=document.getElementById("rep-frame");
+if(!d||!o)return;
+o.addEventListener("click",function(){if(!f.src)f.src=f.dataset.src;d.showModal()});
 c.addEventListener("click",function(){d.close()});
 d.addEventListener("click",function(e){if(e.target===d)d.close()});})();
 </script>
