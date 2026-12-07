@@ -114,6 +114,17 @@ footer small{display:block;margin-top:40px;opacity:.55}
 .tags span{font-size:.85rem;border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--muted)}
 .proj a.more-link{display:inline-block;margin-top:14px;font-weight:500}
 h3.sub2{font:700 1.2rem var(--display);margin:36px 0 16px}
+
+.res-btn{margin-top:20px;font:500 1rem var(--body);cursor:pointer;background:var(--metal);color:#fff;border:2px solid var(--metal);padding:10px 20px;border-radius:6px}
+.res-btn:hover{background:transparent;color:var(--metal)}
+dialog.res{width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+dialog.res::backdrop{background:rgba(5,10,15,.75)}
+dialog.res h3{font:700 1.4rem var(--display);padding-right:48px}
+dialog.res figure{margin-top:20px}
+dialog.res img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#000}
+dialog.res figcaption{margin-top:8px;color:var(--muted);font-size:.95rem}
+dialog.res .x{position:absolute;top:14px;right:14px;font:500 1rem var(--body);cursor:pointer;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:6px 14px}
+dialog.res .x:hover{border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -134,19 +145,18 @@ h3.sub2{font:700 1.2rem var(--display);margin:36px 0 16px}
   <div class="photo"><img src="photo.jpg" alt="Portrait of Rohith Palisetti in a black blazer and white shirt" width="600" height="750"></div>
 </header>
 
-      <h2> ABOUT MYSELF</h2>
-      <p>I like the moment when a circuit or a piece of firmware finally behaves the way the datasheet promised, and I've spent my time chasing it from two sides: silicon and software.
+<section id="about"><div class="wrap">
+  <h2 class="title">ABOUT MYSELF</h2>
+  <p>I like the moment when a circuit or a piece of firmware finally behaves the way the datasheet promised, and I've spent my time chasing it from two sides: silicon and software.
 I'm an M.Tech student in VLSI Design at VIT-AP University (CGPA 8.04), with a B.Tech in Electronics and Communication Engineering from SRM.
-        I've interned at L&T Technology Services, where I worked on peripheral drivers and telecom module validation, and at Krutanic Solutions, where I did board bring-up with the ATmega328.
-On the VLSI side, I work at transistor and RTL level. For my comparator project, I built an automated sizing method using the Arithmetic Optimization Algorithm in 45nm CMOS. It reached 89.32 dB gain, 83° phase margin and 210 V/µs slew rate in just 176 µm² of MOS area. 
-        I've also designed a 6T SRAM cell, checked its stability across voltage corners, and taken it through clean DRC and LVS. I write Verilog, design FSMs, and know the flow from RTL through synthesis to STA.
+I've interned at L&T Technology Services, where I worked on peripheral drivers and telecom module validation, and at Krutanic Solutions, where I did board bring-up with the ATmega328.
+On the VLSI side, I work at transistor and RTL level. For my comparator project, I built an automated sizing method using the Arithmetic Optimization Algorithm in 45nm CMOS. It reached 89.32 dB gain, 83° phase margin and 210 V/µs slew rate in just 176 µm² of MOS area.
+I've also designed a 6T SRAM cell, checked its stability across voltage corners, and taken it through clean DRC and LVS. I write Verilog, design FSMs, and know the flow from RTL through synthesis to STA.
 On the embedded side, I write bare-metal drivers in Embedded C for ARM Cortex-M (LPC1768, STM32) covering UART, SPI, I2C, ADC and GPIO. When something doesn't work on the bench, I'm comfortable debugging it with a logic analyzer, a DSO and SWD/JTAG.
 Tools I use: Cadence Virtuoso, Xilinx Vivado, Keil µVision, Linux.
 What I'm looking for next: a full-time role or internship in RTL design, verification, physical design or embedded firmware, where I can work close to the hardware and learn from experienced engineers.
-You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on LinkedIn. .</p>
-     
-  </div>
-</div>
+You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on LinkedIn.</p>
+</div></section>
 
 <section id="projects"><div class="wrap">
   <h2 class="title">Projects</h2>
@@ -182,6 +192,7 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
       <div><strong>0.8–1.2 V</strong><small>corners simulated</small></div>
       <div><strong>Clean</strong><small>DRC and LVS</small></div>
     </div>
+    <button class="res-btn" type="button" id="open-res">View results</button>
   </article>
 
   <h3 class="sub2">More projects</h3>
@@ -189,7 +200,7 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
     <article class="proj"><h3>GaN-on-SiC RF HEMT simulation</h3>
       <p class="d">Designed and simulated a Gallium Nitride HEMT on a 4H-SiC substrate in Synopsys Sentaurus TCAD (sde and sdevice), using piezoelectric polarization models and uniform 0.2 refinement meshing for high-frequency RF performance.</p>
       <div class="tags"><span>Sentaurus TCAD</span><span>GaN-on-SiC</span><span>RF modeling</span></div></article>
-    <article class="proj"><h3>SPI-to-SRAM RTL-to-GDSII flow</h3>
+        <article class="proj"><h3>SPI-to-SRAM RTL-to-GDSII flow</h3>
       <p class="d">Ran an end-to-end digital synthesis and physical design flow for an SPI peripheral interfacing an embedded SRAM array, targeting the SkyWater Sky130 node in LanEx.</p>
       <div class="tags"><span>Sky130</span><span>LanEx</span><span>RTL-to-GDSII</span></div></article>
     <article class="proj b"><h3>Nulling-resistor compensated CMOS op-amp</h3>
@@ -264,5 +275,25 @@ You can reach me at rohitsai.palisetti@gmail.com, or send me a message here on L
   <small>© <span id="y"></span> Rohith Palisetti</small>
 </div></footer>
 <script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+
+<dialog class="res" id="res" aria-labelledby="res-title">
+  <button class="x" type="button" id="close-res" aria-label="Close results">Close</button>
+  <h3 id="res-title">6T SRAM cell: schematic and simulation results</h3>
+  <figure>
+    <img src="sram-schematic.jpg" alt="Cadence Virtuoso schematic of the 6T SRAM cell with word line, bit lines and the Q and Qb storage nodes" loading="lazy">
+    <figcaption>Transistor-level schematic of the 6T SRAM cell in Cadence Virtuoso (gpdk090, 1.8 V supply).</figcaption>
+  </figure>
+  <figure>
+    <img src="sram-waveforms.jpg" alt="DC response of node Q and the butterfly curve of Q versus Qb" loading="lazy">
+    <figcaption>DC analysis sweeping V1 from 0 V to 1.8 V: the inverter transfer curve of node Q (left) and the Q/Qb butterfly curve used to evaluate static noise margin (right).</figcaption>
+  </figure>
+</dialog>
+<script>
+(function(){var d=document.getElementById("res"),o=document.getElementById("open-res"),c=document.getElementById("close-res");
+if(!d||!o)return;
+o.addEventListener("click",function(){d.showModal()});
+c.addEventListener("click",function(){d.close()});
+d.addEventListener("click",function(e){if(e.target===d)d.close()});})();
+</script>
 </body>
 </html>
